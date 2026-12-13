@@ -2,7 +2,7 @@
 
 [Inicio](../README.md) · [Preparación](../PREPARAR.md)
 
-En la raíz de tu copia elige una de estas órdenes.
+Si acabas de llegar, prueba `bash lab/empezar.sh`. Cuando tengas tu propio archivo, elige una de estas órdenes en la carpeta principal.
 
 | Orden | Qué comprueba |
 |---|---|
@@ -10,7 +10,7 @@ En la raíz de tu copia elige una de estas órdenes.
 | `bash lab/probar.sh --todos` | Los ocho archivos de mis-retos. Indica cuáles faltan. |
 | `bash lab/probar.sh --referencia` | Las soluciones incluidas, independientemente de tus avances. |
 
-La prueba compara el texto normal, los mensajes de error y el número que devuelve el programa. Una línea que comienza con un guion en la comparación indica lo esperado. Un signo más muestra lo recibido. Los espacios y los saltos de línea cuentan. Si la sintaxis falla, corrígela antes de volver a intentar.
+La prueba compara el texto normal, los mensajes de error y el número que devuelve el programa. Por defecto verás una pista sobre el primer fallo de cada reto. Si quieres ver todas las diferencias, prueba `DETALLE=1 bash lab/probar.sh 2` para el segundo reto. Una línea que comienza con un guion en la comparación indica lo esperado. Un signo más muestra lo recibido. Los espacios y los saltos de línea cuentan. Si la sintaxis falla, corrígela antes de volver a intentar.
 
 **Ejemplo.** Si Sol funciona y Luna Azul genera dos líneas, vuelve a la [clase de comillas](../clases/02.md). Si el último registro desaparece, revisa la [lectura con while](../clases/06.md).
 

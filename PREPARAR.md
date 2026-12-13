@@ -11,21 +11,32 @@ git clone --single-branch --branch bash-journey-2027 https://github.com/AngheloB
 cd bash-journey-2027
 ```
 
-## Verifica las herramientas
+## Dale un nombre al servidor
 
-Ejecuta una línea cada vez. Si tu terminal usa Zsh, escribe primero `bash` y pulsa Enter una sola vez. Es la misma sesión que usarás para la clase 01.
+Abre la carpeta extraída en tu gestor de archivos y elige **Abrir en terminal**. Si aparecen símbolos y un cursor que parpadea, ya puedes escribir. Copia solo esta línea y pulsa Enter.
 
 ```bash
-printf 'Bash %s\n' "$BASH_VERSION"
-pwd
-ls
-mkdir -p mis-retos
-bash lab/probar.sh --referencia
+bash lab/empezar.sh
 ```
 
-Esperamos Bash 5, la carpeta del curso y un resumen de pruebas correctas. El comprobador usa las herramientas GNU timeout, mktemp, cmp y diff. Si falta alguna, en Debian y Ubuntu revisa los paquetes bash, coreutils y diffutils. Los programas del curso no requieren acceso a internet ni sudo.
+Elige un apodo inventado o pulsa Enter para usar Luna Azul. Al final puedes escribir `s` para crear el primer archivo. Si ya existe, el programa lo conserva. Si prefieres empezar con una hoja en blanco, ejecuta `mkdir -p mis-retos` desde la carpeta del curso.
 
-Abre la carpeta del curso en tu editor. Puedes usar VS Code, nano o el editor que prefieras. Crea tus archivos dentro de mis-retos y guárdalos en texto UTF-8 con finales de línea LF. Evita las comillas curvas de los procesadores de texto.
+### ¿Algo se quedó a medias?
+
+- **No encuentra lab/empezar.sh.** Escribe `ls`. Busca la carpeta `lab` junto al archivo `README.md`. Si solo ves otra carpeta con el nombre del curso, entra en ella y abre ahí la terminal.
+- **Veo una pregunta y la terminal se detuvo.** Está esperando tu respuesta. Escribe la letra que prefieras y pulsa Enter. Puedes salir con Ctrl+C.
+- **La pantalla está llena de texto y me perdí.** Escribe `clear` y pulsa Enter. Tus archivos seguirán donde estaban.
+
+## Abre tu primer archivo
+
+Abre la carpeta del curso en tu editor. Busca `mis-retos/01-etiqueta.sh`. Si lo creaste con el asistente encontrarás una orden y un comentario que empieza por `#`. Bash ignora ese comentario. Debajo va tu línea nueva. Guarda con Ctrl+S en VS Code.
+
+[Continuar con la primera clase →](clases/01.md)
+
+<details>
+<summary>Herramientas y comprobaciones opcionales</summary>
+
+Usamos Bash 5. Si normalmente utilizas Zsh, escribe `bash` una sola vez antes de practicar los ejemplos interactivos. El comprobador usa timeout, mktemp, cmp y diff. En Debian y Ubuntu, los paquetes correspondientes son bash, coreutils y diffutils. Puedes revisar los ejemplos incluidos con `bash lab/probar.sh --referencia`. Esa orden evalúa las soluciones del curso.
 
 ## Una costumbre útil
 
@@ -33,4 +44,5 @@ Desde la raíz, escribe `bash -n mis-retos/01-etiqueta.sh` después de guardar e
 
 Si ves «No such file or directory», comprueba `pwd` y `ls mis-retos`. Si abriste una sesión Bash dentro de Zsh, al terminar puedes usar `exit` para volver.
 
-[Escribir mi primera etiqueta →](clases/01.md)
+
+</details>
