@@ -4,10 +4,10 @@
 
 ## Consigue una copia
 
-En GitHub elige la rama `bash-journey-2027`, pulsa **Code → Download ZIP** y extrae el archivo. Entra en la carpeta que contiene README.md y lab. Abre una terminal allí. Si ya tienes Git, también puedes usar estas dos órdenes desde una carpeta donde quieras guardar el curso.
+En GitHub elige la rama `main`, pulsa **Code → Download ZIP** y extrae el archivo. Entra en la carpeta que contiene README.md y lab. Abre una terminal allí. Si ya tienes Git, también puedes usar estas dos órdenes desde una carpeta donde quieras guardar el curso.
 
 ```sh
-git clone --single-branch --branch bash-journey-2027 https://github.com/AngheloBR/bash-journey.git bash-journey-2027
+git clone --single-branch --branch main https://github.com/AngheloBR/bash-journey.git bash-journey-2027
 cd bash-journey-2027
 ```
 
