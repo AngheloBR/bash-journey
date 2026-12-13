@@ -1,0 +1,7 @@
+luna:FALLO
+sol:OK
+luna:FALLO
+nota sin formato
+nube-2:OK
+sol:FALLO
+luna:OK

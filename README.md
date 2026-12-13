@@ -27,6 +27,8 @@ Sale una sola etiqueta, `<Luna Azul>`. Las comillas mantienen las palabras junta
 
 ## ¿Por dónde quieres seguir?
 
+**[Continuar con la segunda ruta →](clases/09.md)** · ¿Cómo es posible que haya tres fallos en el registro y solo una máquina en problemas?
+
 - **[Es mi primera vez en una terminal](PREPARAR.md)** · Descarga el curso y crea tu primera etiqueta paso a paso.
 - **[Quiero leer desde el celular](clases/01.md)** · En cada clase hay una pregunta que puedes resolver sin instalar nada.
 - **[Ya tengo mi copia](lab/README.md)** · Escribe `bash lab/empezar.sh` para probar la bienvenida interactiva.
@@ -51,6 +53,29 @@ Aprende desde cero en español con Bash 5 en Debian, Ubuntu o Fedora. Funciona s
 | [07 · Separa mensajes con una función](clases/07.md) | Guarda los errores en orden. |
 | [08 · Proyecto · El parte del turno](clases/08.md) | Resume los errores y avisos del turno. |
 
+## Ruta 2
+
+**[Jugar una ronda en el celular](ENTREGA-2.md)** · En la terminal usa `bash lab/turno.sh`. Puedes pedir pistas con la letra `p` tantas veces como quieras.
+
+Si ya tenías una copia local de esta rama en Git, actualízala desde su carpeta con `git pull --ff-only`. Si la descargaste en ZIP, extrae la versión nueva en otra carpeta y copia tus ejercicios de mis-retos. Conserva la carpeta anterior hasta comprobar que todo funciona.
+
+### El último aviso de Luna Azul
+
+[Consulta los avisos de práctica](datos/avisos.txt). Si un equipo falla dos veces y después se recupera, ¿cuántas veces aparece en tu lista de pendientes?
+
+| Clase | Lo que podrás hacer |
+|---|---|
+| [09 · La pegatina partida](clases/09.md) | Separar un nombre de su estado. |
+| [10 · Un apodo, muchas mayúsculas](clases/10.md) | Usar una función sin cambiar el nombre original. |
+| [11 · El portero de los mensajes](clases/11.md) | Reconocer un aviso completo con una expresión regular. |
+| [12 · La pizarra que recuerda](clases/12.md) | Conservar el último estado de cada equipo. |
+| [13 · La carpeta con un espacio](clases/13.md) | Leer un archivo por su ruta y reconocer un fallo de apertura. |
+| [14 · El contador que volvió a cero](clases/14.md) | Depurar un bucle y distinguir «sin fallos» de «sin datos». |
+| [15 · Un botón para cada tarea](clases/15.md) | Leer opciones con getopts y dar ayuda útil. |
+| [16 · Proyecto · El último aviso](clases/16.md) | Construir un panel de estado para el relevo. |
+
+**[Probar la ruta completa](lab/README.md)** · [Entrega del panel](ENTREGA-2.md)
+
 ## Cómo practicar
 
 1. Predice qué va a imprimir el ejemplo antes de ejecutarlo.
@@ -59,5 +84,14 @@ Aprende desde cero en español con Bash 5 en Debian, Ubuntu o Fedora. Funciona s
 4. Al terminar, compara tu solución y explica por qué funciona.
 
 El proyecto incluye un [registro de ejemplo](datos/turno.txt) con cuatro mensajes. El último termina sin salto de línea. ¿Será capaz tu script de contar los cuatro?
+
+## Mapa de la edición 2027
+
+| Ruta | Proyecto | Estado |
+|---|---|---|
+| 1 · Fundamentos | Parte del turno | Publicada |
+| 2 · Texto y datos | Panel de últimos avisos | Publicada |
+| 3 · Automatización | Copias y tareas programadas | Prevista |
+| 4 · Herramientas de administración | Proyecto de mantenimiento con pruebas | Prevista |
 
 **[Guía de entrega](ENTREGA.md)** · [Manual de GNU Bash](https://www.gnu.org/software/bash/manual/bash.html) · [Licencia MIT](LICENSE) · [AngheloBR](https://github.com/AngheloBR)

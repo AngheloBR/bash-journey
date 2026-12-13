@@ -22,3 +22,5 @@ Entrega tu archivo 08-parte.sh y cuatro ejemplos reproducibles. Usa mensajes fic
 ## Para ir más lejos
 
 Crea una copia del programa con otro nombre y añade el recuento de INFO. Decide primero qué salida esperas cuando no llegue ningún mensaje de esa clase. Mantén el ejercicio original para que sus pruebas sigan siendo válidas.
+
+[Ya terminé. Quiero conocer la pizarra de Luna Azul →](clases/09.md)
