@@ -1,0 +1,19 @@
+# Cómo comprobar tus scripts
+
+[Inicio](../README.md) · [Preparación](../PREPARAR.md)
+
+En la raíz de tu copia elige una de estas órdenes.
+
+| Orden | Qué comprueba |
+|---|---|
+| `bash lab/probar.sh 2` | Tu archivo mis-retos/02-nombre.sh. Cambia el número por otro entre 1 y 8. |
+| `bash lab/probar.sh --todos` | Los ocho archivos de mis-retos. Indica cuáles faltan. |
+| `bash lab/probar.sh --referencia` | Las soluciones incluidas, independientemente de tus avances. |
+
+La prueba compara el texto normal, los mensajes de error y el número que devuelve el programa. Una línea que comienza con un guion en la comparación indica lo esperado. Un signo más muestra lo recibido. Los espacios y los saltos de línea cuentan. Si la sintaxis falla, corrígela antes de volver a intentar.
+
+**Ejemplo.** Si Sol funciona y Luna Azul genera dos líneas, vuelve a la [clase de comillas](../clases/02.md). Si el último registro desaparece, revisa la [lectura con while](../clases/06.md).
+
+El comprobador ejecuta Bash con tus permisos desde una carpeta temporal que contiene un archivo de prueba. El tiempo disponible es de tres segundos por caso. Esto ayuda a detectar bucles que no terminan. No aísla el programa del sistema. Usa tus propios ejercicios o soluciones que hayas revisado, sin sudo.
+
+Cuando acabes, guarda un ejemplo adicional en tu [hoja de entrega](../ENTREGA.md).

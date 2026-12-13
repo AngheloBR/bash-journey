@@ -1,0 +1,4 @@
+INFO inicio
+ERROR disco
+WARN espacio
+ERROR reloj
