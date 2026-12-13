@@ -2,27 +2,28 @@
 # Compara los dos canales y el estado sin ejecutar respuestas como texto.
 set -u
 cd -- "$(dirname -- "$0")/.." || exit 2
-nombres=(vacio 01-etiqueta 02-nombre 03-lectura 04-validar 05-lista 06-contar 07-filtrar 08-parte 09-separar 10-apodo 11-revisar 12-pizarra 13-archivo 14-detective 15-opciones 16-panel 17-seleccion 18-fecha 19-borrador 20-paquete 21-huella 22-recuperar 23-horario 24-respaldo)
+nombres=(vacio 01-etiqueta 02-nombre 03-lectura 04-validar 05-lista 06-contar 07-filtrar 08-parte 09-separar 10-apodo 11-revisar 12-pizarra 13-archivo 14-detective 15-opciones 16-panel 17-seleccion 18-fecha 19-borrador 20-paquete 21-huella 22-recuperar 23-horario 24-respaldo 25-disco 26-memoria 27-servicio 28-criterio 29-espera 30-ficha 31-lectura 32-turno)
 if (( $# == 0 )); then
     echo '¿Empezamos? Prueba bash lab/empezar.sh o comprueba tu etiqueta con bash lab/probar.sh 1'
     exit 0
 fi
-if [[ $# != 1 ]]; then echo 'Usa un número del 1 al 24, --ruta1, --ruta2, --ruta3, --todos o --referencia.'; exit 2; fi
+if [[ $# != 1 ]]; then echo 'Usa un número del 1 al 32, --ruta1, --ruta2, --ruta3, --ruta4, --todos o --referencia.'; exit 2; fi
 carpeta=mis-retos
 case $1 in
-    --referencia) carpeta=soluciones; retos=({1..24}) ;;
-    --todos) retos=({1..24}) ;;
+    --referencia) carpeta=soluciones; retos=({1..32}) ;;
+    --todos) retos=({1..32}) ;;
     --ruta1) retos=({1..8}) ;;
     --ruta2) retos=({9..16}) ;;
     --ruta3) retos=({17..24}) ;;
-    [1-9]|1[0-9]|2[0-4]) retos=("$1") ;;
+    --ruta4) retos=({25..32}) ;;
+    [1-9]|1[0-9]|2[0-9]|3[0-2]) retos=("$1") ;;
     0[1-9]) retos=("${1#0}") ;;
-    *) echo 'Reto desconocido. Elige del 1 al 24.'; exit 2 ;;
+    *) echo 'Reto desconocido. Elige del 1 al 32.'; exit 2 ;;
 esac
 for orden in timeout cmp diff mktemp; do
     command -v "$orden" >/dev/null || { echo "Falta $orden"; exit 2; }
 done
-if (( ${retos[-1]} >= 17 )); then
+if (( ${retos[-1]} >= 17 && ${retos[0]} <= 24 )); then
     for orden in tar sha256sum date; do
         command -v "$orden" >/dev/null || { echo "Falta $orden"; exit 2; }
     done
@@ -48,6 +49,14 @@ pista() {
                 *) echo 'Revisa la fecha, los dos miembros y la limpieza. El destino solo debe contener la copia final.' ;;
             esac
             return ;;
+        25) echo 'Cuenta las filas antes de buscar el símbolo de porcentaje.'; return ;;
+        26) echo 'Multiplica por 100 antes de dividir. Revisa la unidad.'; return ;;
+        27) echo 'Comprueba la línea completa. inactive también contiene active.'; return ;;
+        28) echo 'Revisa primero las alertas conocidas y después las dudas.'; return ;;
+        29) echo 'Acepta solo enteros canónicos entre 0 y 255.'; return ;;
+        30) echo 'Exige tres claves diferentes y conserva los espacios al leer.'; return ;;
+        31) echo 'Comprueba los nombres de los lectores de tu carpeta.'; return ;;
+        32) echo 'Conserva el código de la decisión antes de imprimir.'; return ;;
         9) echo 'Busca el primer separador. Para el texto de la derecha usa el recorte más corto desde el inicio.'; return ;;
         10) echo 'Guarda la salida de la función en otra variable. Conserva el nombre original con sus espacios.'; return ;;
         11) echo 'Comprueba los extremos ^ y $ de la regla y usa =~ con la variable del patrón sin comillas.'; return ;;
@@ -170,19 +179,19 @@ caso() {
     mkdir "$tmp/$total" || exit 2
     touch "$tmp/$total/ejemplo.txt"
     if (( n == 13 )); then printf 'uno\ndos' > "$tmp/$total/turno tarde.txt"; fi
-    if (( n >= 17 )); then
+    if (( n >= 17 && n <= 24 )); then
         preparar_mesa "$tmp/$total" "$titulo"
         if (( $? != 0 )); then echo 'No pude preparar la práctica temporal.'; exit 2; fi
     fi
     (cd "$tmp/$total" || exit 2
-     if (( n >= 17 )); then export TMPDIR="$PWD/mesa"; fi
+     if (( n >= 17 && n <= 24 )); then export TMPDIR="$PWD/mesa"; fi
      if [[ $titulo == 'Temporal inaccesible' ]]; then export TMPDIR="$PWD/ausente"; fi
      if [[ $titulo == 'Extracción fallida' ]]; then export PATH="$PWD/simulacion:$PATH"; fi
      ulimit -f 1024
      timeout -k 1s 3s bash "$script" "$@") < "$tmp/entrada" > "$tmp/uno" 2> "$tmp/dos"
     real=$?
     local archivos=0
-    if (( n >= 17 )); then revisar_mesa "$tmp/$total" "$titulo" "$estado" 2>/dev/null || archivos=1; fi
+    if (( n >= 17 && n <= 24 )); then revisar_mesa "$tmp/$total" "$titulo" "$estado" 2>/dev/null || archivos=1; fi
     if [[ $archivos == 0 && $real == "$estado" ]] && cmp -s "$tmp/normal" "$tmp/uno" && cmp -s "$tmp/mensaje" "$tmp/dos"; then
         ((bien+=1))
         printf '  ✓ %s\n' "$titulo"
@@ -394,6 +403,66 @@ for n in "${retos[@]}"; do
         caso 'Destino inexistente' '' '' $'Revisa origen, destino y fecha\n' 2 'mi aula' nada 2028-03-01
         caso 'Fecha inventada' '' '' $'Revisa origen, destino y fecha\n' 2 'mi aula' destino 2027-02-29
         caso 'Reloj local' '' "Verificada: turno-$(date +%Y%m%d).tar"$'\n' '' 0 'mi aula' destino ;;
+    25)
+        caso 'Dos líneas' $'Use%\n  82%\n' $'82\n' '' 0
+        caso 'Base diez' $'Use%\n\t008% ' $'8\n' '' 0
+        caso 'Lleno' $'Use%\n100%\n' $'100\n' '' 0
+        for dato in '' $'Use%\n101%' $'Use%\n-1%' $'Use%\n50%\n90%' $'Uso\n40%' $'Use%\n10'; do
+            caso 'Medida desconocida' "$dato" $'?\n' '' 0
+        done ;;
+    26)
+        caso 'Cuenta la disponible' $'MemFree: 80 kB\nMemAvailable: 2000 kB\nMemTotal: 8000 kB' $'25\n' '' 0
+        caso 'Sin redondeo' $'MemTotal: 3 kB\nMemAvailable: 2 kB\n' $'66\n' '' 0
+        caso 'Cero disponible' $'MemTotal: 08 kB\nMemAvailable: 0 kB' $'0\n' '' 0
+        for dato in '' 'MemAvailable: 9 kB' 'MemAvailable: 1 MB' 'MemAvailable: -1 kB' $'MemAvailable: 1 kB\nMemAvailable: 2 kB'; do
+            caso 'Memoria dudosa' $'MemTotal: 8 kB\n'"$dato" $'?\n' '' 0
+        done
+        caso 'Sin divisor' $'MemTotal: 0 kB\nMemAvailable: 0 kB' $'?\n' '' 0 ;;
+    27)
+        caso 'En marcha' active $'ACTIVO\n' '' 0
+        caso 'Parado' inactive $'PARADO\n' '' 0
+        caso 'Fallido' failed $'FALLO\n' '' 0
+        for cambio in activating deactivating reloading; do caso 'Transición' "$cambio" $'CAMBIO\n' '' 0; done
+        for dato in '' unknown $'active\nfailed\n'; do caso 'Sin respuesta clara' "$dato" $'?\n' '' 0; done ;;
+    28)
+        caso 'Margen' '' $'OK\n' '' 0 79 21 ACTIVO
+        caso 'Disco al límite' '' $'AVISO\n' '' 1 80 21 ACTIVO
+        caso 'Memoria al límite' '' $'AVISO\n' '' 1 0 20 ACTIVO
+        caso 'Aviso y duda' '' $'PENDIENTE\n' '' 3 89 '?' ACTIVO
+        caso 'Reiniciando' '' $'PENDIENTE\n' '' 3 0 100 CAMBIO
+        caso 'Falta servicio' '' $'PENDIENTE\n' '' 3 0 100 '?'
+        caso 'Disco y duda' '' $'ALERTA\n' '' 2 90 '?' ACTIVO
+        caso 'Poca memoria' '' $'ALERTA\n' '' 2 '?' 10 CAMBIO
+        for dato in PARADO FALLO; do caso 'Servicio detenido' '' $'ALERTA\n' '' 2 10 90 "$dato"; done
+        for dato in 08 '1+2' 101 -1; do caso 'Número incorrecto' '' '' $'Formato inválido\n' 64 "$dato" 0 FALLO; done
+        caso 'Mal servicio' '' '' $'Formato inválido\n' 64 100 0 otro
+        caso 'Falta argumento' '' '' $'Formato inválido\n' 64 0 0 ;;
+    29)
+        caso 'Puntual' '' $'A TIEMPO\n' '' 0 0
+        caso 'Límite' '' $'TIEMPO AGOTADO\n' '' 0 124
+        for dato in 125 126 127; do caso 'Indisponible' '' $'NO DISPONIBLE\n' '' 0 "$dato"; done
+        for dato in 1 137 255; do caso 'Otros fallos' '' $'FALLO\n' '' 0 "$dato"; done
+        for dato in 256 08 -1 x; do caso 'Código inválido' '' '' $'Formato inválido\n' 64 "$dato"; done
+        caso 'Dos argumentos' '' '' $'Formato inválido\n' 64 1 2 ;;
+    30)
+        caso 'Desorden' $'servicio=ACTIVO\nmemoria=50\ndisco=82' $'82 50 ACTIVO\n' '' 0
+        caso 'Incógnitas' $'disco=?\nservicio=CAMBIO\nmemoria=?\n' $'? ? CAMBIO\n' '' 0
+        for dato in '' ' disco=1' 'disco=3=4' 'otro=3' 'disco=08' 'disco=101' $'disco=2\ndisco=2' $'disco=2\n\n'; do
+            caso 'Ficha incorrecta' $'servicio=ACTIVO\nmemoria=50\n'"$dato" '' $'Formato inválido\n' 64
+        done ;;
+    31)
+        caso 'Lectura de aula' '' $'disco=82\nmemoria=50\nservicio=ACTIVO\n' '' 0 --demo
+        caso 'Falta modo' '' '' $'Formato inválido\n' 64
+        caso 'Modo desconocido' '' '' $'Formato inválido\n' 64 --otro
+        caso 'Modo doble' '' '' $'Formato inválido\n' 64 --local --demo ;;
+    32)
+        caso 'Normal' $'disco=20\nmemoria=80\nservicio=ACTIVO' $'OK\nDisco usado 20% | RAM disponible 80% | Servicio ACTIVO\nGuarda esta lectura como referencia.\n' '' 0 --ficha
+        caso 'Aviso' $'disco=82\nmemoria=50\nservicio=ACTIVO\n' $'AVISO\nDisco usado 82% | RAM disponible 50% | Servicio ACTIVO\nCompara con la lectura anterior.\n' '' 1 --ficha
+        caso 'Grave' $'memoria=9\ndisco=?\nservicio=?' $'ALERTA\nDisco usado ? | RAM disponible 9% | Servicio ?\nRevisa primero la señal crítica.\n' '' 2 --ficha
+        caso 'Incompleto' $'disco=10\nmemoria=?\nservicio=CAMBIO' $'PENDIENTE\nDisco usado 10% | RAM disponible ? | Servicio CAMBIO\nRepite la consulta incompleta.\n' '' 3 --ficha
+        caso 'Faltan notas' 'disco=80' '' $'Formato inválido\n' 64 --ficha
+        caso 'Sin opción' '' '' $'Formato inválido\n' 64
+        caso 'Dos opciones' '' '' $'Formato inválido\n' 64 --ficha --local ;;
     esac
 done
 if ((total == 0)); then echo "No se ejecutaron pruebas. Revisa los archivos pendientes."; exit 1; fi
@@ -404,7 +473,8 @@ if ((bien != total || faltan != 0)); then
 fi
 case $1 in
     --referencia) echo 'Los ejemplos funcionan. Cuando quieras, empieza con bash lab/empezar.sh.' ;;
-    --todos|--ruta3|24) echo '¡Cápsula verificada! Te espera el ensayo del horario en ENTREGA-3.md.' ;;
+    --todos|--ruta4|32) echo '¡Guardia completada! Prueba ahora tu propia ficha en ENTREGA-4.md.' ;;
+    --ruta3|24) echo '¡Cápsula verificada! Te espera el ensayo del horario en ENTREGA-3.md.' ;;
     --ruta2|16) echo '¡Panel listo! Prueba tu caso personal en ENTREGA-2.md.' ;;
     --ruta1|8) echo '¡Tu parte del turno está listo! En ENTREGA.md puedes anotar tu propio ejemplo. Continúa en clases/09.md.' ;;
     *) printf '¡Reto %d superado! Puedes dejarlo aquí y volver con clases/%02d.md.\n' "$n" "$((n+1))" ;;

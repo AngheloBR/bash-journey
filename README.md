@@ -27,6 +27,8 @@ Sale una sola etiqueta, `<Luna Azul>`. Las comillas mantienen las palabras junta
 
 ## ¿Por dónde quieres seguir?
 
+**[Ruta 4 · La guardia de Luna Azul](clases/25.md)** · [Jugar desde el celular](ENTREGA-4.md) · [Proyecto final](clases/32.md)
+
 **[Ruta 3 · Automatiza tu primera copia](clases/17.md)** · [Ensayar la recuperación](ENTREGA-3.md)
 
 **[Continuar con la segunda ruta →](clases/09.md)** · ¿Cómo es posible que haya tres fallos en el registro y solo una máquina en problemas?
@@ -99,6 +101,25 @@ Si ya tenías una copia local de esta rama en Git, actualízala desde su carpeta
 
 Si vienes del turno anterior, comprueba que tienes la carpeta `datos/mochila`. Con Git puedes actualizar una copia de esta rama mediante `git pull --ff-only`. Si usaste ZIP, descarga la edición nueva en otra carpeta y conserva tus ejercicios.
 
+## Ruta 4
+
+### La guardia de Luna Azul
+
+Ana recibe el turno. ¿Le dirías que el servidor está caído si lo único que sabes es que tu consulta tardó demasiado? Aprende a distinguir una alerta de una lectura incompleta.
+
+[Minijuego y entrega](ENTREGA-4.md) · `bash lab/guardia.sh` · `bash lab/probar.sh --ruta4`
+
+| Clase | Qué vas a conseguir |
+|---|---|
+| [25 · ¿Dónde se fue el espacio?](clases/25.md) | Extraer el porcentaje ocupado de una consulta de disco. |
+| [26 · La RAM y el cajón de los calcetines](clases/26.md) | Calcular cuánta memoria está disponible. |
+| [27 · ¿Está dormido o no contesta?](clases/27.md) | Distinguir un estado de servicio de una consulta incompleta. |
+| [28 · El semáforo del turno](clases/28.md) | Combinar señales sin ocultar una alerta. |
+| [29 · El reloj de arena](clases/29.md) | Poner un límite a una consulta e interpretar su salida. |
+| [30 · El sobre con tres notas](clases/30.md) | Validar una ficha antes de usar sus datos. |
+| [31 · Tres visitas y una libreta](clases/31.md) | Reunir mediciones locales o repetir una muestra. |
+| [32 · Proyecto · La guardia de Luna Azul](clases/32.md) | Entregar un informe con una decisión y un siguiente paso. |
+
 ## Cómo practicar
 
 1. Predice qué va a imprimir el ejemplo antes de ejecutarlo.
@@ -115,6 +136,6 @@ El proyecto incluye un [registro de ejemplo](datos/turno.txt) con cuatro mensaje
 | 1 · Fundamentos | Parte del turno | Publicada |
 | 2 · Texto y datos | Panel de últimos avisos | Publicada |
 | 3 · Automatización | Copias y tareas programadas | Publicada |
-| 4 · Herramientas de administración | Proyecto de mantenimiento con pruebas | Prevista |
+| 4 · Herramientas de administración | Informe de guardia en Linux | Publicada |
 
 **[Guía de entrega](ENTREGA.md)** · [Manual de GNU Bash](https://www.gnu.org/software/bash/manual/bash.html) · [Licencia MIT](LICENSE) · [AngheloBR](https://github.com/AngheloBR)

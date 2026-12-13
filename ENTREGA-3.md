@@ -70,3 +70,5 @@ Al salir se elimina únicamente el laboratorio temporal. El ensayo ejecuta tu pr
 **Pregunta final.** ¿Dónde guardarías otra copia para poder recuperarla incluso después de perder el disco? Describe también cuándo harías tu próxima prueba de restauración.
 
 [Volver al mapa](README.md)
+
+[Continuar con la guardia de Luna Azul →](clases/25.md)
