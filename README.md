@@ -27,6 +27,8 @@ Sale una sola etiqueta, `<Luna Azul>`. Las comillas mantienen las palabras junta
 
 ## ¿Por dónde quieres seguir?
 
+**[Ruta 3 · Automatiza tu primera copia](clases/17.md)** · [Ensayar la recuperación](ENTREGA-3.md)
+
 **[Continuar con la segunda ruta →](clases/09.md)** · ¿Cómo es posible que haya tres fallos en el registro y solo una máquina en problemas?
 
 - **[Es mi primera vez en una terminal](PREPARAR.md)** · Descarga el curso y crea tu primera etiqueta paso a paso.
@@ -76,6 +78,27 @@ Si ya tenías una copia local de esta rama en Git, actualízala desde su carpeta
 
 **[Probar la ruta completa](lab/README.md)** · [Entrega del panel](ENTREGA-2.md)
 
+## Ruta 3
+
+### La cápsula del turno
+
+¿Qué pasa si el respaldo de medianoche se ejecuta dos veces? Aprende a dejar intacta la primera copia, verificar las notas y ensayar el horario sin cambiar el calendario de tu equipo.
+
+**[Empezar con la mochila](clases/17.md)** · [Jugar en el celular](ENTREGA-3.md) · [Probar en la terminal](lab/README.md)
+
+| Clase | Lo que podrás hacer |
+|---|---|
+| [17 · Una mochila para Luna](clases/17.md) | Elegir archivos sin perder los nombres con espacios. |
+| [18 · El día que febrero dijo basta](clases/18.md) | Validar una fecha y convertirla en un nombre ordenable. |
+| [19 · Una mesa que se recoge sola](clases/19.md) | Crear un borrador temporal y retirarlo al terminar. |
+| [20 · Empaca sin pisar otra copia](clases/20.md) | Agrupar dos archivos en un tar y respetar una copia anterior. |
+| [21 · El archivo que cambió de incógnito](clases/21.md) | Comparar una copia con una huella conocida. |
+| [22 · Vuelve al turno de ayer](clases/22.md) | Restaurar una nota sin tocar la que se usa hoy. |
+| [23 · Un despertador para Bash](clases/23.md) | Convertir una hora en una propuesta de cron. |
+| [24 · Proyecto · La cápsula del turno](clases/24.md) | Crear, recuperar y verificar una copia diaria. |
+
+Si vienes del turno anterior, comprueba que tienes la carpeta `datos/mochila`. Con Git puedes actualizar una copia de esta rama mediante `git pull --ff-only`. Si usaste ZIP, descarga la edición nueva en otra carpeta y conserva tus ejercicios.
+
 ## Cómo practicar
 
 1. Predice qué va a imprimir el ejemplo antes de ejecutarlo.
@@ -91,7 +114,7 @@ El proyecto incluye un [registro de ejemplo](datos/turno.txt) con cuatro mensaje
 |---|---|---|
 | 1 · Fundamentos | Parte del turno | Publicada |
 | 2 · Texto y datos | Panel de últimos avisos | Publicada |
-| 3 · Automatización | Copias y tareas programadas | Prevista |
+| 3 · Automatización | Copias y tareas programadas | Publicada |
 | 4 · Herramientas de administración | Proyecto de mantenimiento con pruebas | Prevista |
 
 **[Guía de entrega](ENTREGA.md)** · [Manual de GNU Bash](https://www.gnu.org/software/bash/manual/bash.html) · [Licencia MIT](LICENSE) · [AngheloBR](https://github.com/AngheloBR)

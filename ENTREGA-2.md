@@ -63,3 +63,5 @@ Para completar la ruta, cambia solo la última ficha por `sol:OK`. Antes de ejec
 - [ ] Escribí un ejemplo que no aparece en estas pruebas y expliqué el resultado.
 
 [Volver al mapa del curso](README.md)
+
+[¿Listo para guardar tus notas? Empieza la ruta 3 →](clases/17.md)

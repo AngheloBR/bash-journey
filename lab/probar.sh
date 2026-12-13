@@ -2,25 +2,31 @@
 # Compara los dos canales y el estado sin ejecutar respuestas como texto.
 set -u
 cd -- "$(dirname -- "$0")/.." || exit 2
-nombres=(vacio 01-etiqueta 02-nombre 03-lectura 04-validar 05-lista 06-contar 07-filtrar 08-parte 09-separar 10-apodo 11-revisar 12-pizarra 13-archivo 14-detective 15-opciones 16-panel)
+nombres=(vacio 01-etiqueta 02-nombre 03-lectura 04-validar 05-lista 06-contar 07-filtrar 08-parte 09-separar 10-apodo 11-revisar 12-pizarra 13-archivo 14-detective 15-opciones 16-panel 17-seleccion 18-fecha 19-borrador 20-paquete 21-huella 22-recuperar 23-horario 24-respaldo)
 if (( $# == 0 )); then
     echo '¿Empezamos? Prueba bash lab/empezar.sh o comprueba tu etiqueta con bash lab/probar.sh 1'
     exit 0
 fi
-if [[ $# != 1 ]]; then echo 'Usa un número del 1 al 16, --ruta1, --ruta2, --todos o --referencia.'; exit 2; fi
+if [[ $# != 1 ]]; then echo 'Usa un número del 1 al 24, --ruta1, --ruta2, --ruta3, --todos o --referencia.'; exit 2; fi
 carpeta=mis-retos
 case $1 in
-    --referencia) carpeta=soluciones; retos=({1..16}) ;;
-    --todos) retos=({1..16}) ;;
+    --referencia) carpeta=soluciones; retos=({1..24}) ;;
+    --todos) retos=({1..24}) ;;
     --ruta1) retos=({1..8}) ;;
     --ruta2) retos=({9..16}) ;;
-    [1-9]|1[0-6]) retos=("$1") ;;
+    --ruta3) retos=({17..24}) ;;
+    [1-9]|1[0-9]|2[0-4]) retos=("$1") ;;
     0[1-9]) retos=("${1#0}") ;;
-    *) echo 'Reto desconocido. Elige del 1 al 16.'; exit 2 ;;
+    *) echo 'Reto desconocido. Elige del 1 al 24.'; exit 2 ;;
 esac
 for orden in timeout cmp diff mktemp; do
     command -v "$orden" >/dev/null || { echo "Falta $orden"; exit 2; }
 done
+if (( ${retos[-1]} >= 17 )); then
+    for orden in tar sha256sum date; do
+        command -v "$orden" >/dev/null || { echo "Falta $orden"; exit 2; }
+    done
+fi
 tmp=$(mktemp -d) || exit 2
 trap 'rm -rf -- "$tmp"' EXIT
 total=0
@@ -28,6 +34,20 @@ bien=0
 faltan=0
 pista() {
     case $n in
+        17) echo 'Usa nullglob y comprueba el tipo de archivo. La estrella debe quedar fuera de las comillas.'; return ;;
+        18) echo 'Verifica la forma y el calendario. No todos los años tienen un 29 de febrero.'; return ;;
+        19) echo 'Registra el trap al crear el temporal y conserva el archivo testigo. Un salto de línea ocupa un byte.'; return ;;
+        20) echo 'Comprueba ambas notas y el orden del tar. Publica solo si el destino está libre.'; return ;;
+        21) echo 'Compara los 64 caracteres del primer campo, sin el nombre del archivo.'; return ;;
+        22) echo 'Extrae solo turno.txt. Revisa que ni la nota actual ni un destino anterior cambien.'; return ;;
+        23) echo 'Primero el minuto y después la hora. Conserva $HOME como texto y convierte 08 y 09 en decimal.'; return ;;
+        24)
+            case $1 in
+                'Extracción fallida') echo 'Activa pipefail. Una extracción fallida puede parecer una nota vacía.' ;;
+                'Copia anterior') echo 'No sustituyas el paquete que ya existe. Devuelve cero e informa de que se omitió.' ;;
+                *) echo 'Revisa la fecha, los dos miembros y la limpieza. El destino solo debe contener la copia final.' ;;
+            esac
+            return ;;
         9) echo 'Busca el primer separador. Para el texto de la derecha usa el recorte más corto desde el inicio.'; return ;;
         10) echo 'Guarda la salida de la función en otra variable. Conserva el nombre original con sus espacios.'; return ;;
         11) echo 'Comprueba los extremos ^ y $ de la regla y usa =~ con la variable del patrón sin comillas.'; return ;;
@@ -60,6 +80,85 @@ pista() {
         *) echo 'Fíjate en el inicio de cada línea. ERROR debe ir seguido de un espacio.' ;;
     esac
 }
+# Cada mesa contiene solo datos del curso.
+preparar_mesa() (
+    set -e
+    cd "$1"
+    mkdir 'mi aula' destino mesa
+    printf 'conservar\n' > mesa/testigo
+    printf 'sol\n' > 'mi aula/turno.txt'
+    printf 'Luna Azul\n\n' > 'mi aula/equipos.txt'
+    case $2 in
+        'Nota vacía'|'Extracción fallida') : > 'mi aula/turno.txt' ;;
+        'Nota ausente') rm 'mi aula/equipos.txt' ;;
+        'Nota enlazada') ln -sf turno.txt 'mi aula/equipos.txt' ;;
+    esac
+    if ((n == 17 || n == 21)); then
+        touch 'mi aula/.oculta.txt' 'mi aula/turno tarde.txt' 'mi aula/foto.jpg'
+        mkdir 'mi aula/archivo.txt'
+        ln -s turno.txt 'mi aula/enlace.txt'
+    fi
+    if ((n == 22)); then
+        cp 'mi aula/turno.txt' esperado
+        case $2 in
+            'Sin paquete') : ;;
+            'Sin miembro') tar -cf 'mi aula/turno.tar' -C 'mi aula' equipos.txt ;;
+            'Paquete roto') printf 'roto' > 'mi aula/turno.tar' ;;
+            *) tar -cf 'mi aula/turno.tar' -C 'mi aula' turno.txt equipos.txt ;;
+        esac
+        printf 'hoy\n' > 'mi aula/turno.txt'
+    fi
+    if [[ $2 == 'Copia anterior' ]]; then
+        case $n in
+            20) printf 'ayer' > 'mi aula/turno.tar' ;;
+            22) printf 'ayer' > 'mi aula/recuperado.txt' ;;
+            24) printf 'ayer' > destino/turno-20280301.tar ;;
+        esac
+    fi
+    if [[ $2 == 'Extracción fallida' ]]; then
+        mkdir simulacion
+        printf '%s\n' '#!/usr/bin/env bash' 'if [[ $1 == -cf || $3 == equipos.txt ]]; then exec /usr/bin/tar "$@"; fi' 'exit 1' > simulacion/tar
+        chmod 700 simulacion/tar
+    fi
+    cp -a 'mi aula' inicial
+)
+revisar_mesa() (
+    set -o pipefail
+    cd "$1" || exit 1
+    archivo='mi aula/turno.tar'
+    if (( n == 24 )); then
+        archivo=destino/turno-20280301.tar
+        if [[ $2 == 'Reloj local' ]]; then archivo="destino/turno-$(date +%Y%m%d).tar"; fi
+    elif (( n == 22 )); then archivo='mi aula/recuperado.txt'
+    fi
+    if (( n == 19 )); then
+        [[ $(ls -A mesa) == testigo ]] && cmp -s mesa/testigo <(printf 'conservar\n')
+        exit $?
+    fi
+    if (( n != 20 && n != 22 && n != 24 )); then return 0; fi
+    for f in turno.txt equipos.txt; do
+        if [[ -f inicial/$f ]]; then cmp -s "inicial/$f" "mi aula/$f" || return 1; fi
+    done
+    if [[ $2 == 'Copia anterior' ]]; then
+        cmp -s "$archivo" <(printf 'ayer') || return 1
+    elif (( $3 != 0 )); then
+        [[ ! -e $archivo && ! -L $archivo ]] || return 1
+    elif (( n == 22 )); then
+        [[ -f $archivo && ! -L $archivo ]] && cmp -s esperado "$archivo" || return 1
+    else
+        [[ -f $archivo && ! -L $archivo ]] || return 1
+        [[ $(tar -tf "$archivo") == $'turno.txt\nequipos.txt' ]] || return 1
+        for f in turno.txt equipos.txt; do
+            tar -xOf "$archivo" "$f" | cmp -s - "inicial/$f" || return 1
+        done
+    fi
+    if ((n == 24)); then
+        if (( $3 == 0 )); then [[ $(ls -A destino) == "${archivo##*/}" ]] || return 1
+        else [[ -z $(ls -A destino) ]] || return 1; fi
+    fi
+    return 0
+)
+
 caso() {
     local titulo=$1 entrada=$2 salida=$3 error=$4 estado=$5 real
     shift 5
@@ -71,11 +170,20 @@ caso() {
     mkdir "$tmp/$total" || exit 2
     touch "$tmp/$total/ejemplo.txt"
     if (( n == 13 )); then printf 'uno\ndos' > "$tmp/$total/turno tarde.txt"; fi
+    if (( n >= 17 )); then
+        preparar_mesa "$tmp/$total" "$titulo"
+        if (( $? != 0 )); then echo 'No pude preparar la práctica temporal.'; exit 2; fi
+    fi
     (cd "$tmp/$total" || exit 2
+     if (( n >= 17 )); then export TMPDIR="$PWD/mesa"; fi
+     if [[ $titulo == 'Temporal inaccesible' ]]; then export TMPDIR="$PWD/ausente"; fi
+     if [[ $titulo == 'Extracción fallida' ]]; then export PATH="$PWD/simulacion:$PATH"; fi
      ulimit -f 1024
      timeout -k 1s 3s bash "$script" "$@") < "$tmp/entrada" > "$tmp/uno" 2> "$tmp/dos"
     real=$?
-    if [[ $real == "$estado" ]] && cmp -s "$tmp/normal" "$tmp/uno" && cmp -s "$tmp/mensaje" "$tmp/dos"; then
+    local archivos=0
+    if (( n >= 17 )); then revisar_mesa "$tmp/$total" "$titulo" "$estado" 2>/dev/null || archivos=1; fi
+    if [[ $archivos == 0 && $real == "$estado" ]] && cmp -s "$tmp/normal" "$tmp/uno" && cmp -s "$tmp/mensaje" "$tmp/dos"; then
         ((bien+=1))
         printf '  ✓ %s\n' "$titulo"
     else
@@ -224,6 +332,68 @@ for n in "${retos[@]}"; do
         caso 'Falta un estado' '' '' $'Revisa las opciones\n' 2 -e
         caso 'Estado inventado' "$registro" '' $'Revisa las opciones\n' 2 -e OTRO
         caso 'Sobra una palabra' "$registro" '' $'Revisa las opciones\n' 2 texto ;;
+    17)
+        caso 'Nombres con espacio' '' $'equipos.txt\nturno tarde.txt\nturno.txt\n' '' 0 'mi aula'
+        caso 'Carpeta vacía' '' '' '' 0 destino
+        caso 'Carpeta ausente' '' '' $'Revisa la carpeta\n' 2 nada
+        caso 'Falta la carpeta' '' '' $'Revisa la carpeta\n' 2
+        caso 'Carpeta sobrante' '' '' $'Revisa la carpeta\n' 2 destino otra ;;
+    18)
+        caso 'Fecha bisiesta' '' $'turno-20280229.tar\n' '' 0 2028-02-29
+        caso 'Límite inferior' '' $'turno-20000101.tar\n' '' 0 2000-01-01
+        caso 'Límite superior' '' $'turno-20991231.tar\n' '' 0 2099-12-31
+        for fecha in 2027-02-29 2027-04-31 2026-1-02 20270101 tomorrow 1999-01-01 2100-01-01; do
+            caso "Fecha imposible o inválida · $fecha" '' '' $'Fecha inválida\n' 2 "$fecha"
+        done
+        caso 'Sin fecha' '' '' $'Fecha inválida\n' 2 ;;
+    19)
+        caso 'Texto sin salto' 'sol' $'Borrador listo\n' '' 0
+        caso 'Solo un salto' $'\n' $'Borrador listo\n' '' 0
+        caso 'Sin bytes' '' '' $'Sin notas\n' 3
+        caso 'Temporal inaccesible' 'texto' '' $'No pude guardar\n' 1 ;;
+    20)
+        caso 'Mochila completa' '' $'Copia creada\n' '' 0 'mi aula'
+        caso 'Nota vacía' '' $'Copia creada\n' '' 0 'mi aula'
+        caso 'Copia anterior' '' '' $'Copia no creada\n' 1 'mi aula'
+        caso 'Nota ausente' '' '' $'Revisa las notas\n' 2 'mi aula'
+        caso 'Nota enlazada' '' '' $'Revisa las notas\n' 2 'mi aula'
+        caso 'Sin argumento' '' '' $'Revisa las notas\n' 2 ;;
+    21)
+        suma=$(printf 'sol\n' | sha256sum)
+        suma=${suma%% *}
+        caso 'Huella correcta' '' $'Copia intacta\n' '' 0 'mi aula/turno.txt' "$suma"
+        caso 'Contenido diferente' '' '' $'Copia cambiada\n' 3 'mi aula/equipos.txt' "$suma"
+        caso 'Huella corta' '' '' $'Revisa archivo y huella\n' 2 'mi aula/turno.txt' abc
+        caso 'Enlace en vez de archivo' '' '' $'Revisa archivo y huella\n' 2 'mi aula/enlace.txt' "$suma"
+        caso 'Archivo ausente' '' '' $'Revisa archivo y huella\n' 2 nada "$suma"
+        caso 'Falta la referencia' '' '' $'Revisa archivo y huella\n' 2 ejemplo.txt ;;
+    22)
+        caso 'Recuperar la de ayer' '' $'Nota recuperada\n' '' 0 'mi aula'
+        caso 'Nota vacía' '' $'Nota recuperada\n' '' 0 'mi aula'
+        caso 'Copia anterior' '' '' $'No pude recuperar\n' 1 'mi aula'
+        caso 'Paquete roto' '' '' $'No pude recuperar\n' 1 'mi aula'
+        caso 'Sin miembro' '' '' $'No pude recuperar\n' 1 'mi aula'
+        caso 'Sin paquete' '' '' $'Revisa el paquete\n' 2 'mi aula' ;;
+    23)
+        caso 'Madrugada' '' $'5 8 * * * /usr/bin/bash "$HOME/journey-diario.sh"\n' '' 0 08:05
+        caso 'Minuto nueve' '' $'9 9 * * * /usr/bin/bash "$HOME/journey-diario.sh"\n' '' 0 09:09
+        caso 'Medianoche' '' $'0 0 * * * /usr/bin/bash "$HOME/journey-diario.sh"\n' '' 0 00:00
+        caso 'Último minuto' '' $'59 23 * * * /usr/bin/bash "$HOME/journey-diario.sh"\n' '' 0 23:59
+        for hora in 24:00 23:60 8:30 09:3 ab:cd; do
+            caso "Hora inválida · $hora" '' '' $'Usa HH:MM\n' 2 "$hora"
+        done
+        caso 'Dos horas' '' '' $'Usa HH:MM\n' 2 08:05 10:00 ;;
+    24)
+        caso 'Respaldo completo' '' $'Verificada: turno-20280301.tar\n' '' 0 'mi aula' destino 2028-03-01
+        caso 'Nota vacía' '' $'Verificada: turno-20280301.tar\n' '' 0 'mi aula' destino 2028-03-01
+        caso 'Copia anterior' '' $'Ya existe: turno-20280301.tar\n' '' 0 'mi aula' destino 2028-03-01
+        caso 'Extracción fallida' '' '' $'Respaldo fallido\n' 1 'mi aula' destino 2028-03-01
+        caso 'Nota ausente' '' '' $'Revisa origen, destino y fecha\n' 2 'mi aula' destino 2028-03-01
+        caso 'Nota enlazada' '' '' $'Revisa origen, destino y fecha\n' 2 'mi aula' destino 2028-03-01
+        caso 'Sin destino' '' '' $'Revisa origen, destino y fecha\n' 2 'mi aula'
+        caso 'Destino inexistente' '' '' $'Revisa origen, destino y fecha\n' 2 'mi aula' nada 2028-03-01
+        caso 'Fecha inventada' '' '' $'Revisa origen, destino y fecha\n' 2 'mi aula' destino 2027-02-29
+        caso 'Reloj local' '' "Verificada: turno-$(date +%Y%m%d).tar"$'\n' '' 0 'mi aula' destino ;;
     esac
 done
 if ((total == 0)); then echo "No se ejecutaron pruebas. Revisa los archivos pendientes."; exit 1; fi
@@ -234,7 +404,8 @@ if ((bien != total || faltan != 0)); then
 fi
 case $1 in
     --referencia) echo 'Los ejemplos funcionan. Cuando quieras, empieza con bash lab/empezar.sh.' ;;
-    --todos|--ruta2|16) echo '¡Panel listo! Prueba tu caso personal en ENTREGA-2.md.' ;;
+    --todos|--ruta3|24) echo '¡Cápsula verificada! Te espera el ensayo del horario en ENTREGA-3.md.' ;;
+    --ruta2|16) echo '¡Panel listo! Prueba tu caso personal en ENTREGA-2.md.' ;;
     --ruta1|8) echo '¡Tu parte del turno está listo! En ENTREGA.md puedes anotar tu propio ejemplo. Continúa en clases/09.md.' ;;
     *) printf '¡Reto %d superado! Puedes dejarlo aquí y volver con clases/%02d.md.\n' "$n" "$((n+1))" ;;
 esac
